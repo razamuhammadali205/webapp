@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skincuticels</title>
+  <script src="/public/app.js"></script>
+  <script src="main.js"></script>
+  <script src="/public/app.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+    }
+
+   
+    .top-bar {
+      background-color: #3a6f91;
+      color: #000000;
+      text-align: center;
+      font-size: 18px;
+      padding: 20px 0;
+    }
+
+   
+    .header {
+      background-color: #111;
+      padding: 16px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo img {
+      height: 40px;
+      display: block;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .header-right a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      transition: color 0.3s ease;
+    }
+
+    .header-right a:hover {
+      color: #3a6f91;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      fill: white;
+      cursor: pointer;
+      transition: fill 0.3s;
+    }
+
+    .icon:hover {
+      fill: #3a6f91;
+    }
+
+    
+    .nav {
+      background-color: #0b0b0b;
+      padding: 12px 60px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #3a6f91;
+    }
+
+    
+    .nav-links a::after {
+      content: "";
+      display: block;
+      height: 2px;
+      background: #3a6f91;
+      width: 0;
+      transition: width 0.3s;
+      margin-top: 4px;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    
+    .search-container {
+      margin-left: auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      display: none;
+      position: absolute;
+      right: 25px;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 6px 10px;
+      border-radius: 3px;
+      font-size: 14px;
+      width: 200px;
+    }
+
+    .search-input.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <div class="top-bar">
+    USE CODE: <b style="color: #fff;">SC501</b> For Your First Order And Get 10% Discount
+  </div>
+
+  
+  <div class="header">
+    <div class="logo">
+     <img src="/about us/download.png" alt="Logo">
+    </div>
+    <div class="header-right">
+      <a href="#" data-login-btn>LOGIN</a>
+      <a href="#" data-register-btn>REGISTER</a>
+     
+ <a href="cart.html">
+  <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 
+    0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 
+    14l.84-2h8.95c.75 0 1.41-.41 
+    1.75-1.03l3.58-6.49A.996.996 0 
+    0 0 21.42 3H5.21l-.94-2H1v2h2l3.6 
+    7.59-1.35 2.44C4.52 14.37 5.48 16 
+    7 16h12v-2H7.42c-.14 0-.25-.11-.26-.25z"/>
+  </svg>
+</a>
+
+    </div>
+  </div>
+
+  
+  <div class="nav">
+    <div class="nav-links">
+      <a href="index.html"><b>HOME</b></a>
+      <a href="products.html"><b>PRODUCTS</b></a>
+      <a href="aboutus.html"><b>ABOUT US</b></a>
+      <a href="blogs.html"><b>BLOG</b></a>
+      <a href="contactus.html"><b>CONTACT</b></a>
+    </div>
+    <div class="search-container">
+      
+      <svg class="icon search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M21 20l-5.8-5.8a7.5 7.5 0 1 0-1.4 1.4L20 21zM5 
+        10.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0z"/>
+      </svg>
+      
+      <input type="text" class="search-input" placeholder="Search...">
+    </div>
+  </div>
+
+  <script>
+   
+    document.querySelector('.search-icon').addEventListener('click', () => {
+      document.querySelector('.search-input').classList.toggle('active');
+    });
+  </script>
+
+
+
+
+  <section class="about-hero">
+    <div class="about-hero-content">
+      <h1 class="about-title">About Us</h1>
+      <p class="about-subtitle">Redefining skincare through science, trust, and innovation</p>
+    </div>
+  </section>
+
+  <section class="about-mission">
+    <div class="about-mission-inner">
+      <div class="mission-text-block">
+        <h2 class="mission-heading">Our Mission</h2>
+        <p class="mission-text">
+          At SkinCeuticalls, our mission is to create premium skincare solutions that transform not just your skin, but your confidence.
+          Our approach is deeply rooted in science, dermatological expertise, and an unshakable belief that skincare should deliver real,
+          visible results. We invest years of research and testing into every product to ensure that it doesn’t just meet expectations,
+          but exceeds them.
+        </p>
+        <p class="mission-text">
+          We believe in sustainable beauty — solutions that are honest, ethical, and effective. From the moment our products touch your skin,
+          our promise is simple: results backed by innovation, precision, and passion. We do not compromise on quality, and every product
+          reflects the values that define who we are as a company.
+        </p>
+      </div>
+      <div class="mission-image">
+        <img src="/about us/ab1 .jpg" alt="Mission Image">
+      </div>
+    </div>
+  </section>
+
+  <section class="about-values">
+    <h2 class="values-heading">Our Values</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <h3 class="value-title">Science First</h3>
+        <p class="value-text">Every formula is developed through rigorous research and clinical testing, ensuring safety and results that are proven.</p>
+      </div>
+      <div class="value-card">
+        <h3 class="value-title">Integrity</h3>
+        <p class="value-text">We value transparency, ethical sourcing, and the highest quality standards — building trust with every product we deliver.</p>
+      </div>
+      <div class="value-card">
+        <h3 class="value-title">Results</h3>
+        <p class="value-text">We design products that don’t just promise change — they deliver it, visibly improving the health and beauty of skin.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-story">
+    <h2 class="story-heading">Our Story</h2>
+    <div class="story-block">
+      <div class="story-image">
+        <img src="/about us/ab2 .jpg" alt="Story Image 1">
+      </div>
+      <div class="story-text">
+        <h3>Humble Beginnings</h3>
+        <p>
+          SkinCeuticalls began with a small team of dermatology enthusiasts determined to change the way people experience skincare.
+          With limited resources but unlimited passion, we worked tirelessly in a modest lab, experimenting, testing, and refining
+          formulations with one clear goal: results that matter.
+        </p>
+        <p>
+          Our first products were embraced by early adopters who believed in the power of research-driven beauty. Their trust fueled
+          our determination, and soon, what started as a small dream began to evolve into a brand known for uncompromising quality.
+        </p>
+      </div>
+    </div>
+    <div class="story-block reverse">
+      <div class="story-image">
+        <img src="/about us/ab3 .jpg" alt="Story Image 2">
+      </div>
+      <div class="story-text">
+        <h3>Growth Through Innovation</h3>
+        <p>
+          As our vision expanded, so did our research. We partnered with top dermatologists and scientists to refine our approach.
+          Breakthroughs in antioxidants, hydration technology, and anti-aging formulas pushed us ahead of the curve.
+        </p>
+        <p>
+          From launching advanced vitamin-rich serums to pioneering protective skincare, every step of our growth was guided by innovation.
+          Our reputation grew internationally, becoming a trusted name in clinics and homes alike.
+        </p>
+      </div>
+    </div>
+    <div class="story-block">
+      <div class="story-image">
+        <img src="/about us/ab4 .jpg" alt="Story Image 3">
+      </div>
+      <div class="story-text">
+        <h3>Global Recognition</h3>
+        <p>
+          Today, SkinCeuticalls is trusted worldwide. Our products are not just sold — they are recommended by professionals who
+          understand the importance of clinically proven skincare.
+        </p>
+        <p>
+          From humble beginnings to international recognition, our journey has been one of passion, persistence, and an unwavering
+          commitment to excellence. We remain grounded in our promise: to deliver transformative skincare that inspires confidence
+          in every person we touch.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-vision">
+    <div class="vision-inner">
+      <h2 class="vision-heading">Looking Ahead</h2>
+      <p class="vision-text">
+        The future of SkinCeuticalls is built on the foundation of innovation. We are exploring new frontiers in biotechnology,
+        sustainable sourcing, and personalized skincare. As science evolves, so do we, bringing our customers the very best that
+        skincare innovation has to offer.
+      </p>
+      <p class="vision-text">
+        Our vision is not just about creating products. It’s about creating trust, confidence, and a lifelong partnership with those
+        who believe in the power of truly effective skincare. With every breakthrough, we bring the world closer to a future where
+        science and beauty coexist in perfect harmony.
+      </p>
+    </div>
+    <div class="vision-video">
+      <video controls autoplay muted loop>
+        <source src="/about us/SkinCeuticals The Power to Become - SkinCeuticals (1080p, h264).mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </section>
+
+  <style>
+    body {font-family: 'Helvetica Neue', sans-serif; margin:0; padding:0; color:#222; background:#fff;}
+
+    .about-hero {
+      background: linear-gradient(to right, #d3d3d3, #1c1c1c);
+      color:#fff;
+      text-align:center;
+      padding:80px 20px;
+    }
+    .about-title {font-size:52px; font-weight: 800; margin-bottom:15px; animation:fadeInUp 1s ease forwards; color: #000000;}
+    .about-subtitle {font-size:22px; opacity:0.85; animation:fadeInUp 1.4s ease forwards; color: #000000;}
+
+    .about-mission {max-width:1200px; margin:80px auto; display:flex; gap:40px; align-items:center; padding:0 20px;}
+    .mission-text-block {flex:1;}
+    .mission-heading {font-size:36px; margin-bottom:20px; font-weight:bold;}
+    .mission-text {font-size:18px; line-height:1.7; margin-bottom:20px; color:#444;}
+    .mission-image {flex:1; text-align:center;}
+    .mission-image img {width:40%; border-radius:20px; box-shadow:0 6px 30px rgba(0,0,0,0.12);}
+
+    .about-values {background:#f9f9f9; padding:80px 20px; text-align:center;}
+    .values-heading {font-size:36px; margin-bottom:50px; font-weight:bold;}
+    .values-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px; max-width:1100px; margin:auto;}
+    .value-card {background:#fff; border-radius:16px; padding:30px; box-shadow:0 4px 20px rgba(0,0,0,0.08); transition:all .4s ease;}
+    .value-card:hover {transform:translateY(-10px) scale(1.02); box-shadow:0 8px 30px rgba(0,0,0,0.15);}
+    .value-title {font-size:24px; margin-bottom:15px; font-weight:bold;}
+    .value-text {font-size:16px; color:#555; line-height:1.6;}
+
+    .about-story {padding:80px 20px; max-width:1200px; margin:auto;}
+    .story-heading {text-align:center; font-size:36px; margin-bottom:60px; font-weight:bold;}
+    .story-block {display:flex; gap:40px; align-items:center; margin-bottom:60px;}
+    .story-block.reverse {flex-direction:row-reverse;}
+    .story-image {flex:1;}
+    .story-image img {width:100%; border-radius:20px; box-shadow:0 6px 30px rgba(0,0,0,0.12);}
+    .story-text {flex:1;}
+    .story-text h3 {font-size:24px; margin-bottom:20px; font-weight:bold;}
+    .story-text p {font-size:16px; color:#555; line-height:1.7; margin-bottom:15px;}
+
+    .about-vision {padding:80px 20px; max-width:1200px; margin:auto;}
+    .vision-inner {margin-bottom:40px;}
+    .vision-heading {font-size:36px; margin-bottom:20px; font-weight:bold;}
+    .vision-text {font-size:18px; line-height:1.8; margin-bottom:20px; color:#444;}
+    .vision-video {width:100%; max-width:1200px; margin:auto; border-radius:20px; overflow:hidden; box-shadow:0 6px 30px rgba(0,0,0,0.12);}
+    .vision-video video {width:100%; display:block;}
+
+    @keyframes fadeInUp {0%{opacity:0; transform:translateY(40px);}100%{opacity:1; transform:translateY(0);}}
+  </style>
+
+
+
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <img src="/about us/" alt="SkinCeuticals Logo" class="footer-logo">
+        <p class="footer-text">Ensure Your Products are SkinCeuticalls Quality</p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/SkinCeuticalsGlobal/?brand_redir=207391868502#" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://x.com/SkinCeuticals" target="_blank" class="social-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 512 512" width="18" height="18">
+              <path d="M389.2 48h70.6l-154 176 181.4 240h-142.2l-111.3-146.2L160.1 464H89.5l164-187.2L78.1 48h145.1l100.2 132.6L389.2 48z"/>
+            </svg>
+          </a>
+          <a href="https://www.pinterest.com/skinceuticals/" target="_blank" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+          <a href="https://www.instagram.com/skinceuticals/#" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/user/skinceuticals" target="_blank" class="social-icon"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+     <div class="footer-links">
+        <h4>Company</h4>
+        <a href="index.html">Home</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Our Policy</h4>
+        <a href="shippingpolicy.html">Shipping Policy</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refundpolicy.html">Refund and return policy</a>
+        <a href="terms.html">Terms of use</a>
+      </div>
+
+      <div class="footer-info">
+        <h4>Business Information</h4>
+        <p><i class="fas fa-envelope"></i>contact@skinceuticels.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright 2025 SkinCeuticels. All Rights Reserved.</p>
+      <div class="footer-terms">
+        <a href="#">Term of use</a> | <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+    .footer {
+      background: #111;
+      color: #f1f1f1;
+      padding: 60px 20px 20px;
+      font-family: Arial, sans-serif;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      max-width: 1300px;
+      margin: auto;
+      align-items: start;
+    }
+
+    .footer-logo {
+      width: 200px;
+      margin-bottom: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .footer-logo:hover {
+      transform: scale(1.05);
+    }
+
+    .footer-text {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .social-icon {
+      background: #1a1a1a;
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      background: #00bcd4;
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 4px 15px rgba(0, 188, 212, 0.5);
+    }
+
+    .footer-links h4, .footer-info h4 {
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .footer-links a {
+      display: block;
+      color: #aaa;
+      margin-bottom: 10px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+      transform: translateX(5px);
+    }
+
+    .footer-info p {
+      margin-bottom: 10px;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-info p:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #333;
+      margin-top: 40px;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .footer-terms a {
+      color: #aaa;
+      margin: 0 8px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-terms a:hover {
+      color: #fff;
+    }
+
+    @media(max-width: 900px) {
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-socials {
+        justify-content: center;
+      }
+    }
+  </style>
+  
+
+
+</body>
+</html>

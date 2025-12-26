@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skincuticels</title>
+  <script src="/public/app.js"></script>
+  <script src="main.js"></script>
+  <script src="/public/app.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+    }
+
+   
+    .top-bar {
+      background-color: #3a6f91;
+      color: #000000;
+      text-align: center;
+      font-size: 18px;
+      padding: 20px 0;
+    }
+
+   
+    .header {
+      background-color: #111;
+      padding: 16px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo img {
+      height: 40px;
+      display: block;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .header-right a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      transition: color 0.3s ease;
+    }
+
+    .header-right a:hover {
+      color: #3a6f91;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      fill: white;
+      cursor: pointer;
+      transition: fill 0.3s;
+    }
+
+    .icon:hover {
+      fill: #3a6f91;
+    }
+
+    
+    .nav {
+      background-color: #0b0b0b;
+      padding: 12px 60px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #3a6f91;
+    }
+
+    
+    .nav-links a::after {
+      content: "";
+      display: block;
+      height: 2px;
+      background: #3a6f91;
+      width: 0;
+      transition: width 0.3s;
+      margin-top: 4px;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    
+    .search-container {
+      margin-left: auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      display: none;
+      position: absolute;
+      right: 25px;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 6px 10px;
+      border-radius: 3px;
+      font-size: 14px;
+      width: 200px;
+    }
+
+    .search-input.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <div class="top-bar">
+    USE CODE: <b style="color: #fff;">SC501</b> For Your First Order And Get 10% Discount
+  </div>
+
+  
+  <div class="header">
+    <div class="logo">
+     <img src="/refund-p/download.png" alt="Logo">
+    </div>
+    <div class="header-right">
+      <a href="#" data-login-btn>LOGIN</a>
+      <a href="#" data-register-btn>REGISTER</a>
+     
+    <a href="cart.html">
+  <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 
+    0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 
+    14l.84-2h8.95c.75 0 1.41-.41 
+    1.75-1.03l3.58-6.49A.996.996 0 
+    0 0 21.42 3H5.21l-.94-2H1v2h2l3.6 
+    7.59-1.35 2.44C4.52 14.37 5.48 16 
+    7 16h12v-2H7.42c-.14 0-.25-.11-.26-.25z"/>
+  </svg>
+</a>
+
+    </div>
+  </div>
+
+  
+  <div class="nav">
+    <div class="nav-links">
+      <a href="index.html"><b>HOME</b></a>
+      <a href="products.html"><b>PRODUCTS</b></a>
+      <a href="aboutus.html"><b>ABOUT US</b></a>
+      <a href="blogs.html"><b>BLOG</b></a>
+      <a href="contactus.html"><b>CONTACT</b></a>
+    </div>
+    <div class="search-container">
+      
+      <svg class="icon search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M21 20l-5.8-5.8a7.5 7.5 0 1 0-1.4 1.4L20 21zM5 
+        10.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0z"/>
+      </svg>
+      
+      <input type="text" class="search-input" placeholder="Search...">
+    </div>
+  </div>
+
+  <script>
+   
+    document.querySelector('.search-icon').addEventListener('click', () => {
+      document.querySelector('.search-input').classList.toggle('active');
+    });
+  </script>
+
+<section class="page-hero">
+    <h1 class="page-title">Refund & Return Policy</h1>
+    <div class="page-line"></div>
+    <p class="page-subtitle">Your satisfaction is our priority. This policy explains our approach to returns and refunds.</p>
+  </section>
+
+  <section class="page-content">
+    <div class="content-wrapper">
+      <h2>Eligibility for Returns</h2>
+      <p>
+        We accept returns for most products purchased through our website within 14 days of delivery, provided that the product remains unused, unopened, and in its original packaging. This ensures that items returned to us are in a condition that allows for safe resale and guarantees that our customers receive only the highest quality products. Items must be accompanied by proof of purchase, such as an order confirmation or receipt. Products that have been opened or used are not eligible for return due to health and safety regulations, and exceptions will only be made in cases where the product is defective or damaged upon arrival.
+      </p>
+
+      <h2>Refund Process</h2>
+      <p>
+        Once your return is received and inspected by our team, we will notify you of the approval or rejection of your refund. If approved, the refund will be issued to your original method of payment within 7–10 business days, depending on your bank or payment provider. Refunds may be subject to deductions for shipping charges, handling fees, or any discounts applied at the time of purchase. In cases where items were purchased during promotions or with gift vouchers, refunds may be adjusted accordingly. Please note that processing times may vary depending on financial institutions and external service providers.
+      </p>
+
+      <h2>Non-Returnable Items</h2>
+      <p>
+        Certain products cannot be returned due to their nature. This includes skincare items that have been opened, trial or promotional items, and products marked as “final sale.” Gift cards, downloadable content, and personalized or custom products are also non-returnable. We advise customers to carefully review product descriptions and ingredients before purchase to ensure suitability, as opened items cannot be refunded due to hygiene concerns. Our priority is to maintain the highest standards of quality and safety for all customers, and these restrictions are essential to achieving that goal.
+      </p>
+
+      <h2>Damaged or Defective Products</h2>
+      <p>
+        If you receive a product that is defective, damaged, or incorrect, please contact us immediately at support@skincuticels.com with supporting evidence such as photos or order details. Upon verification, we will provide either a replacement item at no additional cost or a full refund, depending on the customer’s preference and product availability. Claims for damaged or defective items must be submitted within 7 days of delivery. We reserve the right to request the return of the product in question before processing a refund or replacement to confirm the reported issue.
+      </p>
+
+      <h2>Exchanges</h2>
+      <p>
+        At this time, we do not offer direct exchanges. Customers who wish to replace an item must initiate a return following the process outlined above and place a new order separately. This ensures accurate processing and helps us maintain inventory integrity. While we are unable to guarantee product availability at the time of reorder, we encourage customers to place new orders promptly to secure their desired products. Our customer service team is always available to assist with guidance throughout this process.
+      </p>
+    </div>
+  </section>
+   <style>
+    body {margin:0; font-family:"Helvetica Neue", Arial, sans-serif; background:#fff; color:#111;}
+    .page-hero {padding:120px 20px 80px; text-align:center; animation:fadeIn 1.5s ease;}
+    .page-title {font-size:52px; font-weight:300; letter-spacing:2px; margin:0;}
+    .page-line {width:80px; height:3px; background:#64C4E2; margin:25px auto; animation:lineGrow 1.5s ease;}
+    .page-subtitle {font-size:20px; color:#555; max-width:700px; margin:0 auto;}
+    .page-content {padding:100px 20px;}
+    .content-wrapper {max-width:1000px; margin:0 auto; animation:fadeUp 1.8s ease;}
+    h2 {font-size:24px; font-weight:500; margin:40px 0 15px; color:#111;}
+    p {font-size:17px; color:#444; line-height:1.9; margin-bottom:25px;}
+    @keyframes fadeIn {from{opacity:0;} to{opacity:1;}}
+    @keyframes fadeUp {from{opacity:0; transform:translateY(40px);} to{opacity:1; transform:translateY(0);}}
+    @keyframes lineGrow {from{width:0;} to{width:80px;}}
+  </style>
+  
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <img src="/refund-p/download.png" alt="SkinCeuticals Logo" class="footer-logo">
+        <p class="footer-text">Ensure Your Products are SkinCeuticalls Quality</p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/SkinCeuticalsGlobal/?brand_redir=207391868502#" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://x.com/SkinCeuticals" target="_blank" class="social-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 512 512" width="18" height="18">
+              <path d="M389.2 48h70.6l-154 176 181.4 240h-142.2l-111.3-146.2L160.1 464H89.5l164-187.2L78.1 48h145.1l100.2 132.6L389.2 48z"/>
+            </svg>
+          </a>
+          <a href="https://www.pinterest.com/skinceuticals/" target="_blank" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+          <a href="https://www.instagram.com/skinceuticals/#" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/user/skinceuticals" target="_blank" class="social-icon"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+ <div class="footer-links">
+        <h4>Company</h4>
+        <a href="index.html">Home</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Our Policy</h4>
+        <a href="shippingpolicy.html">Shipping Policy</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refundpolicy.html">Refund and return policy</a>
+        <a href="terms.html">Terms of use</a>
+      </div>
+
+      <div class="footer-info">
+        <h4>Business Information</h4>
+        <p><i class="fas fa-envelope"></i>contact@skinceuticels.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright 2025 SkinCeuticels. All Rights Reserved.</p>
+      <div class="footer-terms">
+        <a href="#">Term of use</a> | <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+    .footer {
+      background: #111;
+      color: #f1f1f1;
+      padding: 60px 20px 20px;
+      font-family: Arial, sans-serif;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      max-width: 1300px;
+      margin: auto;
+      align-items: start;
+    }
+
+    .footer-logo {
+      width: 200px;
+      margin-bottom: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .footer-logo:hover {
+      transform: scale(1.05);
+    }
+
+    .footer-text {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .social-icon {
+      background: #1a1a1a;
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      background: #00bcd4;
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 4px 15px rgba(0, 188, 212, 0.5);
+    }
+
+    .footer-links h4, .footer-info h4 {
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .footer-links a {
+      display: block;
+      color: #aaa;
+      margin-bottom: 10px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+      transform: translateX(5px);
+    }
+
+    .footer-info p {
+      margin-bottom: 10px;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-info p:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #333;
+      margin-top: 40px;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .footer-terms a {
+      color: #aaa;
+      margin: 0 8px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-terms a:hover {
+      color: #fff;
+    }
+
+    @media(max-width: 900px) {
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-socials {
+        justify-content: center;
+      }
+    }
+  </style>
+
+</body>
+</html>

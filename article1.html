@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skincuticels</title>
+  <script src="/public/app.js"></script>
+  <script src="main.js"></script>
+  <script src="/public/app.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+    }
+
+   
+    .top-bar {
+      background-color: #3a6f91;
+      color: #000000;
+      text-align: center;
+      font-size: 18px;
+      padding: 20px 0;
+    }
+
+   
+    .header {
+      background-color: #111;
+      padding: 16px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo img {
+      height: 40px;
+      display: block;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .header-right a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      transition: color 0.3s ease;
+    }
+
+    .header-right a:hover {
+      color: #3a6f91;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      fill: white;
+      cursor: pointer;
+      transition: fill 0.3s;
+    }
+
+    .icon:hover {
+      fill: #3a6f91;
+    }
+
+    
+    .nav {
+      background-color: #0b0b0b;
+      padding: 12px 60px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #3a6f91;
+    }
+
+    
+    .nav-links a::after {
+      content: "";
+      display: block;
+      height: 2px;
+      background: #3a6f91;
+      width: 0;
+      transition: width 0.3s;
+      margin-top: 4px;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    
+    .search-container {
+      margin-left: auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      display: none;
+      position: absolute;
+      right: 25px;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 6px 10px;
+      border-radius: 3px;
+      font-size: 14px;
+      width: 200px;
+    }
+
+    .search-input.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <div class="top-bar">
+    USE CODE: <b style="color: #fff;">SC501</b> For Your First Order And Get 10% Discount
+  </div>
+
+  
+  <div class="header">
+    <div class="logo">
+     <img src="/about us/download.png" alt="Logo">
+    </div>
+    <div class="header-right">
+      <a href="#" data-login-btn>LOGIN</a>
+      <a href="#" data-register-btn>REGISTER</a>
+     
+<a href="cart.html">
+  <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 
+    0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 
+    14l.84-2h8.95c.75 0 1.41-.41 
+    1.75-1.03l3.58-6.49A.996.996 0 
+    0 0 21.42 3H5.21l-.94-2H1v2h2l3.6 
+    7.59-1.35 2.44C4.52 14.37 5.48 16 
+    7 16h12v-2H7.42c-.14 0-.25-.11-.26-.25z"/>
+  </svg>
+</a>
+
+    </div>
+  </div>
+
+  
+  <div class="nav">
+    <div class="nav-links">
+      <a href="index.html"><b>HOME</b></a>
+      <a href="products.html"><b>PRODUCTS</b></a>
+      <a href="aboutus.html"><b>ABOUT US</b></a>
+      <a href="blogs.html"><b>BLOG</b></a>
+      <a href="contactus.html"><b>CONTACT</b></a>
+    </div>
+    <div class="search-container">
+      
+      <svg class="icon search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M21 20l-5.8-5.8a7.5 7.5 0 1 0-1.4 1.4L20 21zM5 
+        10.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0z"/>
+      </svg>
+      
+      <input type="text" class="search-input" placeholder="Search...">
+    </div>
+  </div>
+
+  <script>
+   
+    document.querySelector('.search-icon').addEventListener('click', () => {
+      document.querySelector('.search-input').classList.toggle('active');
+    });
+  </script>
+
+  <div class="post-hero">
+    <img src="/article1/s2.jpg" alt="Antioxidant Serum" class="hero-img">
+    <div class="hero-text">
+      <h1>Which Antioxidant Serum is the Best Option for You?</h1>
+    </div>
+  </div>
+
+  <section class="post-content">
+    <div class="post-section fade-in">
+      <div class="post-text">
+        <h2>Understanding Antioxidants</h2>
+        <p>Antioxidants are often referred to as the unsung heroes of skincare. Every day, our skin is exposed to environmental aggressors such as UV radiation, pollution, and free radicals that accelerate visible signs of aging. Free radicals are unstable molecules that attack healthy skin cells, breaking down collagen and elastin, which ultimately results in fine lines, wrinkles, and uneven skin tone. Antioxidants work by neutralizing these free radicals, effectively acting as a shield that protects the skin from oxidative stress. This protective action not only defends against premature aging but also supports the skin’s natural ability to repair itself. Consistent use of antioxidant-rich skincare products can strengthen the skin barrier, improve resilience, and restore a radiant, youthful complexion. In modern dermatology, antioxidants are regarded as one of the most important pillars of preventive and corrective skincare.</p>
+      </div>
+      <div class="post-image">
+        <img src="/article1/23_0919_ARTICLE_EDITORIAL_WHICH_AOX_SYRUM_IS_RIGHT_D 1.jpg" alt="Vitamin C Serum">
+      </div>
+    </div>
+
+    <div class="post-section fade-in">
+      <div class="post-image">
+        <img src="/article1/23_1019_CATEGORY_PAGE_PRODUCT_GUIDES_EXPLORE_ALL_WHICH_AOX_SERUM_IS_RIGHT_D_US.jpg" alt="Ferulic Acid Serum">
+      </div>
+      <div class="post-text">
+        <h2>Vitamin C vs. Ferulic Acid</h2>
+        <p>Among the many antioxidants used in skincare, Vitamin C and Ferulic Acid stand out as powerful and scientifically validated ingredients. Vitamin C, specifically in the form of L-Ascorbic Acid, is a potent antioxidant that helps brighten the skin, fade hyperpigmentation, and stimulate collagen production. It is often considered the gold standard in antioxidant skincare due to its ability to visibly improve the skin’s tone and texture. However, Vitamin C can be unstable and prone to degradation when exposed to light and air. This is where Ferulic Acid plays a critical role. Ferulic Acid is not only a strong antioxidant in its own right but also acts as a stabilizer that enhances the potency and longevity of Vitamin C. When combined, these two antioxidants create a synergistic effect, offering superior protection against free radicals while amplifying visible anti-aging results. This is why formulations that pair Vitamin C with Ferulic Acid are considered advanced, highly effective, and clinically proven</p>
+      </div>
+    </div>
+
+    <div class="post-section fade-in">
+      <div class="post-text">
+        <h2>Choosing the Right Serum</h2>
+        <p>With countless serums available in the skincare market, choosing the right one can often feel overwhelming. The key is to understand your skin’s unique needs and the specific concerns you wish to target. For individuals looking to combat dullness, uneven skin tone, and early signs of aging, a Vitamin C serum enriched with complementary antioxidants like Ferulic Acid is ideal. Those dealing with sensitive skin may opt for formulations that include hydrating and soothing agents alongside antioxidants to minimize irritation. It is also important to consider the concentration of active ingredients; higher percentages are not always better, as tolerability plays a crucial role in long-term results. The texture of the serum — whether lightweight and fast-absorbing or slightly richer — should align with your skin type and daily routine. Ultimately, the right serum should not only deliver scientifically backed results but also integrate seamlessly into your skincare regimen, encouraging consistent use and supporting long-term skin health.</p>
+      </div>
+      <div class="post-image">
+        <img src="/article1/23_0919_ARTICLE_EDITORIAL_PAGE_ENVIRONMENTAL_AGGRESSOR_D 3.webp" alt="Antioxidant Skincare Routine">
+      </div>
+    </div>
+  </section>
+
+  <div class="post-footer">
+    <a href="#" class="back-btn">← Back to Blog</a>
+  </div>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+      padding-top: 120px;
+    }
+    .post-hero {
+      position: relative;
+      height: 400px;
+      overflow: hidden;
+    }
+    .post-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.1);
+      transition: transform 1s ease;
+    }
+    .post-hero:hover img {
+      transform: scale(1.2);
+    }
+    .hero-text {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: #fff;
+    }
+    .hero-text h1 {
+      font-size: 42px;
+      font-weight: 700;
+      background: rgba(0,0,0,0.5);
+      padding: 10px 20px;
+      border-radius: 6px;
+    }
+    .post-content {
+      padding: 60px 80px;
+    }
+    .post-section {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 80px;
+    }
+    .post-text {
+      flex: 1;
+    }
+    .post-text h2 {
+      font-size: 28px;
+      color: #64C4E2;
+      margin-bottom: 20px;
+    }
+    .post-text p {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #333;
+    }
+    .post-image {
+      flex: 1;
+    }
+    .post-image img {
+      width: 100%;
+      border-radius: 12px;
+      transition: transform 0.5s ease;
+    }
+    .post-image img:hover {
+      transform: scale(1.05);
+    }
+    .post-footer {
+      text-align: center;
+      padding: 40px 0;
+      background: #f9f9f9;
+    }
+    .back-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #64C4E2;
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      border-radius: 6px;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .back-btn:hover {
+      background: #333;
+      transform: scale(1.05);
+    }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 1s ease forwards;
+    }
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+
+
+ <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <img src="/about us/" alt="SkinCeuticals Logo" class="footer-logo">
+        <p class="footer-text">Ensure Your Products are SkinCeuticalls Quality</p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/SkinCeuticalsGlobal/?brand_redir=207391868502#" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://x.com/SkinCeuticals" target="_blank" class="social-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 512 512" width="18" height="18">
+              <path d="M389.2 48h70.6l-154 176 181.4 240h-142.2l-111.3-146.2L160.1 464H89.5l164-187.2L78.1 48h145.1l100.2 132.6L389.2 48z"/>
+            </svg>
+          </a>
+          <a href="https://www.pinterest.com/skinceuticals/" target="_blank" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+          <a href="https://www.instagram.com/skinceuticals/#" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/user/skinceuticals" target="_blank" class="social-icon"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Company</h4>
+        <a href="index.html">Home</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Our Policy</h4>
+        <a href="shippingpolicy.html">Shipping Policy</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refundpolicy.html">Refund and return policy</a>
+        <a href="terms.html">Terms of use</a>
+      </div>
+
+      <div class="footer-info">
+        <h4>Business Information</h4>
+        <p><i class="fas fa-envelope"></i>contact@skinceuticels.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright 2025 SkinCeuticels. All Rights Reserved.</p>
+      <div class="footer-terms">
+        <a href="#">Term of use</a> | <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+    .footer {
+      background: #111;
+      color: #f1f1f1;
+      padding: 60px 20px 20px;
+      font-family: Arial, sans-serif;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      max-width: 1300px;
+      margin: auto;
+      align-items: start;
+    }
+
+    .footer-logo {
+      width: 200px;
+      margin-bottom: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .footer-logo:hover {
+      transform: scale(1.05);
+    }
+
+    .footer-text {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .social-icon {
+      background: #1a1a1a;
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      background: #00bcd4;
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 4px 15px rgba(0, 188, 212, 0.5);
+    }
+
+    .footer-links h4, .footer-info h4 {
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .footer-links a {
+      display: block;
+      color: #aaa;
+      margin-bottom: 10px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+      transform: translateX(5px);
+    }
+
+    .footer-info p {
+      margin-bottom: 10px;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-info p:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #333;
+      margin-top: 40px;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .footer-terms a {
+      color: #aaa;
+      margin: 0 8px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-terms a:hover {
+      color: #fff;
+    }
+
+    @media(max-width: 900px) {
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-socials {
+        justify-content: center;
+      }
+    }
+  </style>
+  
+
+
+</body>
+</html>
