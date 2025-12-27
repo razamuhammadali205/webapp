@@ -1,395 +1,466 @@
-# Complete Setup Guide - SkinCeuticels E-Commerce Platform
+# SkinCeuticels E-Commerce Setup Guide
 
-## 🎉 What's Been Built
+## 🎯 Complete Setup Instructions
 
-You now have a **complete, production-ready e-commerce platform** with:
-
-✅ **Backend System**
-- Node.js + Express REST API
-- MongoDB integration (ready to connect)
-- JWT authentication
-- File upload handling (Multer)
-
-✅ **Frontend Integration**
-- All HTML pages connected to backend
-- Dynamic product loading
-- Real-time cart functionality
-- Authentication modals
-
-✅ **Admin Panel** (`/admin.html`)
-- Product management (CRUD)
-- Image upload from device
-- Order management
-- Stock tracking
-
-✅ **Complete Shopping Flow**
-- Browse products
-- Add to cart
-- Checkout with shipping info
-- Order tracking
-
-## 🚀 Access Your Application
-
-**Public URL**: https://3000-ip9qgt131lgmsdst3eadm-2e1b9533.sandbox.novita.ai
-
-### Available Pages:
-- **Homepage**: https://3000-ip9qgt131lgmsdst3eadm-2e1b9533.sandbox.novita.ai/index.html
-- **Products**: https://3000-ip9qgt131lgmsdst3eadm-2e1b9533.sandbox.novita.ai/products.html
-- **Cart**: https://3000-ip9qgt131lgmsdst3eadm-2e1b9533.sandbox.novita.ai/cart.html
-- **Admin Panel**: https://3000-ip9qgt131lgmsdst3eadm-2e1b9533.sandbox.novita.ai/admin.html
-- **Checkout**: https://3000-ip9qgt131lgmsdst3eadm-2e1b9533.sandbox.novita.ai/checkout.html
-
-## ⚠️ CRITICAL: MongoDB Setup Required
-
-The application is running but **MongoDB is NOT configured**. You MUST set this up for the app to work.
-
-### Step 1: Create MongoDB Atlas Account (FREE)
-
-1. Go to [MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register)
-2. Sign up for a FREE account
-3. Create a new cluster (select FREE tier - M0)
-4. Wait 3-5 minutes for cluster to be created
-
-### Step 2: Create Database User
-
-1. Go to "Database Access" in left menu
-2. Click "Add New Database User"
-3. Choose "Password" authentication
-4. Username: `skinceuticels`
-5. Password: Create a strong password (save it!)
-6. Database User Privileges: "Read and write to any database"
-7. Click "Add User"
-
-### Step 3: Configure Network Access
-
-1. Go to "Network Access" in left menu
-2. Click "Add IP Address"
-3. Click "ALLOW ACCESS FROM ANYWHERE" (or add `0.0.0.0/0`)
-4. Click "Confirm"
-
-### Step 4: Get Connection String
-
-1. Go back to "Database" (main page)
-2. Click "Connect" button on your cluster
-3. Choose "Connect your application"
-4. Select "Node.js" and version "4.1 or later"
-5. Copy the connection string
-
-   It will look like:
-   \`\`\`
-   mongodb+srv://skinceuticels:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
-   \`\`\`
-
-6. Replace `<password>` with your actual password
-7. Add database name before the `?`:
-   \`\`\`
-   mongodb+srv://skinceuticels:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/skinceuticels?retryWrites=true&w=majority
-   \`\`\`
-
-### Step 5: Update .env File in Sandbox
-
-**OPTION A: Provide me with your connection string**
-Just paste your MongoDB connection string here, and I'll update the `.env` file for you.
-
-**OPTION B: Update it yourself** (if you have SSH access)
-\`\`\`bash
-cd /home/user/webapp
-nano .env
-\`\`\`
-
-Replace the `MONGODB_URI` line with your actual connection string:
-\`\`\`env
-MONGODB_URI=mongodb+srv://skinceuticels:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/skinceuticels?retryWrites=true&w=majority
-\`\`\`
-
-Save and exit (Ctrl+X, then Y, then Enter)
-
-### Step 6: Restart the Server
-
-After updating `.env`:
-\`\`\`bash
-cd /home/user/webapp
-pm2 restart skinceuticels
-\`\`\`
-
-Check logs:
-\`\`\`bash
-pm2 logs skinceuticels --nostream
-\`\`\`
-
-You should see: `✅ MongoDB Connected Successfully`
-
-## 📝 First-Time Usage
-
-### 1. Create Your Admin Account
-
-1. Visit: https://3000-ip9qgt131lgmsdst3eadm-2e1b9533.sandbox.novita.ai
-2. Click "REGISTER" in header
-3. Fill in:
-   - Name: Your Name
-   - Email: your@email.com
-   - Password: (minimum 6 characters)
-4. Click "Register"
-
-### 2. Make Yourself Admin
-
-**You need to manually update MongoDB to make your account an admin:**
-
-1. Go to MongoDB Atlas → Browse Collections
-2. Find your cluster → `skinceuticels` database → `users` collection
-3. Find your user document
-4. Click "Edit"
-5. Add/Change: `"isAdmin": true`
-6. Click "Update"
-
-### 3. Access Admin Panel
-
-1. Logout and login again
-2. Visit: https://3000-ip9qgt131lgmsdst3eadm-2e1b9533.sandbox.novita.ai/admin.html
-3. You should now see the admin panel!
-
-### 4. Add Your First Product
-
-In the admin panel:
-
-1. Fill in product details:
-   - **Name**: "C E Ferulic Serum"
-   - **Category**: "Serums" (dropdown)
-   - **Price**: 135.00
-   - **Stock**: 50
-   - **Description**: "Advanced antioxidant serum with 15% pure vitamin C..."
-   - **Image**: Click "Choose File" and upload image from your device
-   - **Featured**: Check this box to feature on homepage
-
-2. Click "Add Product"
-
-3. Product will appear immediately on:
-   - Products page: https://3000-ip9qgt131lgmsdst3eadm-2e1b9533.sandbox.novita.ai/products.html
-   - Admin panel product list
-
-### 5. Test Shopping Flow
-
-1. Go to Products page
-2. Click on your product
-3. Click "Add to Cart" (login if needed)
-4. View cart - see your product
-5. Update quantity using +/- buttons
-6. Click "Proceed to Checkout"
-7. Fill in shipping details
-8. Click "Pay with PayPal" (creates order)
-
-## 🔧 Managing the Application
-
-### Server Commands
-
-\`\`\`bash
-# Start server
-pm2 start ecosystem.config.cjs
-
-# Stop server
-pm2 stop skinceuticels
-
-# Restart server (after .env changes)
-pm2 restart skinceuticels
-
-# View logs
-pm2 logs skinceuticels --nostream
-
-# Check status
-pm2 list
-
-# Delete from PM2
-pm2 delete skinceuticels
-\`\`\`
-
-### Check Server Status
-
-\`\`\`bash
-# Health check
-curl http://localhost:3000/api/health
-
-# Should return:
-# {"success":true,"message":"Server is running","mongoStatus":"connected"}
-\`\`\`
-
-### View All Products (API Test)
-
-\`\`\`bash
-curl http://localhost:3000/api/products
-\`\`\`
-
-## 📂 Project Structure
-
-\`\`\`
-/home/user/webapp/
-├── server.js              # Main Express server
-├── .env                   # Environment variables (UPDATE THIS!)
-├── package.json           # Dependencies
-├── ecosystem.config.cjs   # PM2 configuration
-├── README.md              # Full documentation
-├── SETUP_GUIDE.md         # This file
-│
-├── models/                # Database schemas
-│   ├── User.js
-│   ├── Product.js
-│   ├── Cart.js
-│   └── Order.js
-│
-├── routes/                # API routes
-│   ├── auth.js
-│   ├── products.js
-│   ├── cart.js
-│   └── orders.js
-│
-├── controllers/           # Business logic
-│   ├── authController.js
-│   ├── productController.js
-│   ├── cartController.js
-│   └── orderController.js
-│
-├── middleware/            # Express middleware
-│   ├── auth.js           # JWT authentication
-│   └── upload.js         # File upload handling
-│
-├── public/                # Frontend JavaScript
-│   ├── app.js            # Authentication & shared
-│   ├── products-loader.js
-│   ├── cart-loader.js
-│   └── product-detail-loader.js
-│
-├── uploads/               # Product images (created automatically)
-│
-├── admin.html             # Admin panel ⭐
-├── index.html             # Homepage
-├── products.html          # Product listing
-├── product-detail.html    # Single product view
-├── cart.html              # Shopping cart
-├── checkout.html          # Checkout page
-└── [other HTML files]     # Static pages
-\`\`\`
-
-## 🎯 Key Features Explained
-
-### Authentication System
-- JWT tokens stored in localStorage
-- Login/Signup modals on all pages
-- Protected routes (cart, checkout, admin)
-- Password hashing with bcrypt
-
-### Admin Panel Features
-- **Product Management**:
-  - Add new products with image upload
-  - Edit existing products
-  - Delete products (with image cleanup)
-  - Category management
-  - Stock tracking
-  - Featured product toggle
-
-- **Order Management**:
-  - View all customer orders
-  - Update order status
-  - Track shipments
-  - View customer details
-
-### Shopping Cart
-- Add/remove products
-- Update quantities with +/- buttons
-- Real-time total calculation
-- Stock validation
-- Persists in database (not localStorage)
-
-### Product Pages
-- Dynamic loading from database
-- Category filtering
-- Featured products
-- Stock status display
-- Image display with fallback
-
-## 🐛 Troubleshooting
-
-### "MongoDB is not connected"
-
-Check your `.env` file:
-\`\`\`bash
-cat /home/user/webapp/.env
-\`\`\`
-
-Make sure `MONGODB_URI` is correct and has your actual password.
-
-Restart server:
-\`\`\`bash
-pm2 restart skinceuticels
-\`\`\`
-
-### "Failed to load products"
-
-1. Check MongoDB is connected:
-   \`\`\`bash
-   curl http://localhost:3000/api/health
-   \`\`\`
-
-2. Add products through admin panel first
-
-3. Check logs:
-   \`\`\`bash
-   pm2 logs skinceuticels --nostream
-   \`\`\`
-
-### "Please login to add items to cart"
-
-This is normal - authentication is required. Click LOGIN and create an account.
-
-### "Access denied. Admin privileges required."
-
-Your account needs to be set as admin in MongoDB. See "Make Yourself Admin" section above.
-
-### Port 3000 already in use
-
-\`\`\`bash
-fuser -k 3000/tcp
-pm2 delete all
-pm2 start ecosystem.config.cjs
-\`\`\`
-
-## 🔐 Security Notes
-
-- JWT tokens expire after 30 days
-- Passwords are hashed with bcrypt (salt rounds: 10)
-- Admin routes protected with middleware
-- File upload limited to images only (5MB max)
-- CORS enabled for API access
-
-## 📝 Next Steps
-
-1. ✅ Set up MongoDB Atlas
-2. ✅ Create admin account
-3. ✅ Add products via admin panel
-4. ✅ Test shopping flow
-5. Configure PayPal for real payments (optional)
-6. Customize design/styling
-7. Add more product categories
-8. Set up email notifications (optional)
-
-## 💡 Tips
-
-- Product images are stored in `/uploads/` directory
-- Each product gets a unique MongoDB ObjectId
-- Cart is user-specific and persists across sessions
-- Orders are created with "pending" status by default
-- Featured products can be shown on homepage
-
-## 🚀 You're All Set!
-
-Once MongoDB is configured, your e-commerce platform is ready to use!
-
-**Remember**: 
-- All dummy data has been removed
-- Everything is connected to the real database
-- No buttons are broken
-- Complete shopping flow works end-to-end
+This guide will walk you through setting up your SkinCeuticels e-commerce website step by step.
 
 ---
 
-**Need help?** Check the logs with `pm2 logs` or review README.md for API documentation.
+## 📋 Prerequisites
 
-**Your Application URL**: https://3000-ip9qgt131lgmsdst3eadm-2e1b9533.sandbox.novita.ai
+Before you begin, ensure you have:
+- Node.js installed (v14 or higher)
+- MongoDB database connection (already configured in `.env`)
+- Text editor or IDE (VS Code recommended)
+- Terminal/Command prompt access
+
+---
+
+## 🚀 Step 1: Install Dependencies
+
+```bash
+# Navigate to project directory
+cd /home/user/webapp
+
+# Install all required packages
+npm install
+```
+
+**Expected output:** You should see npm installing packages like express, mongoose, bcryptjs, etc.
+
+---
+
+## 🗄️ Step 2: Start MongoDB Connection
+
+Your MongoDB connection is already configured in the `.env` file:
+
+```
+MONGODB_URI=mongodb+srv://skinceuticals_user:skinceuticals1640@skinceuticals.0g7ycbl.mongodb.net/?appName=skinceuticals
+```
+
+**Note:** This database is already set up and ready to use!
+
+---
+
+## 🏃 Step 3: Start the Server
+
+```bash
+# Start the development server
+npm start
+```
+
+**Expected output:**
+```
+🚀 Server running on port 3000
+📱 Local: http://localhost:3000
+🌐 Network: http://0.0.0.0:3000
+✅ MongoDB Connected Successfully
+```
+
+**If you see these messages, your server is running correctly!** ✅
+
+---
+
+## 👤 Step 4: Create Admin Account
+
+1. Open your browser and go to: `http://localhost:3000`
+2. Click "REGISTER" in the top right corner
+3. Fill in the registration form:
+   - **Name:** Admin
+   - **Email:** admin@skinceuticels.com
+   - **Password:** Admin123!
+   - **Confirm Password:** Admin123!
+4. Click "Register"
+
+**Important:** After registration, you need to manually set this user as admin in the database.
+
+### Make User Admin (Choose ONE method):
+
+#### Method A: Using MongoDB Compass (GUI - Easiest)
+1. Open MongoDB Compass
+2. Connect using the connection string from `.env`
+3. Navigate to Database: `skinceuticels` → Collection: `users`
+4. Find your user (admin@skinceuticels.com)
+5. Click "Edit" (pencil icon)
+6. Add field: `isAdmin: true`
+7. Click "Update"
+
+#### Method B: Using Mongo Shell (Command Line)
+```bash
+# Connect to MongoDB
+mongosh "mongodb+srv://skinceuticals_user:skinceuticals1640@skinceuticals.0g7ycbl.mongodb.net/skinceuticels"
+
+# Run this command (replace with your actual email)
+db.users.updateOne(
+  { email: "admin@skinceuticels.com" },
+  { $set: { isAdmin: true } }
+)
+
+# Exit
+exit
+```
+
+---
+
+## 📦 Step 5: Add Products
+
+Now let's add the 7 products from your Christmas sale!
+
+### Access Admin Panel
+
+1. Go to: `http://localhost:3000`
+2. Login with your admin account (admin@skinceuticels.com / Admin123!)
+3. Go to: `http://localhost:3000/admin.html`
+
+### Add Each Product
+
+Use the "Add New Product" form to add these 7 products:
+
+---
+
+### ✨ Product 1: C E Ferulic® with 15% L-Ascorbic Acid
+
+**Product Name:** C E Ferulic® with 15% L-Ascorbic Acid
+
+**Category:** Serums
+
+**Price:** 135.00
+
+**Stock Quantity:** 50
+
+**Description:**
+C E Ferulic® is a revolutionary antioxidant combination that delivers advanced environmental protection by neutralizing free radicals caused by UVA/UVB, infrared radiation (IRA), and ozone pollution (O3). This potent serum features a synergistic antioxidant combination of 15% pure vitamin C (L-ascorbic acid), 1% vitamin E (alpha tocopherol), and 0.5% ferulic acid. Beyond its protective benefits, it significantly improves the appearance of lines and wrinkles, the loss of firmness, and brightens the skin's overall complexion. Once absorbed, this vitamin C serum remains effective for a minimum of 72 hours, making it an essential first step in any morning skincare routine. It is ideal for normal, dry, and sensitive skin types experiencing aging concerns or discoloration.
+
+**Image:** Upload a product image (you can use any serum bottle image for now)
+
+**Featured Product:** ✓ Check this box
+
+---
+
+### ✨ Product 2: A.G.E. Interrupter Ultra Serum
+
+**Product Name:** A.G.E. Interrupter Ultra Serum
+
+**Category:** Serums
+
+**Price:** 170.00
+
+**Stock Quantity:** 50
+
+**Description:**
+A.G.E. Interrupter Ultra is a highly concentrated anti-aging serum designed to target the visible signs of aging caused by advanced glycation end-products (A.G.E.). Glycation occurs when excess sugar molecules bind to collagen and elastin fibers, causing them to become rigid and prone to breaking. This advanced formula features a high concentration of Proxylane, wild fruit flavonoids, and glycyrrhetinic acid to help restore water and nutrients to the skin while supporting the skin's natural barrier. This serum specifically addresses the thinning of the skin, deep wrinkles, and the loss of elasticity and firmness associated with the glycation process. Regular use helps to "interrupt" the aging cycle, resulting in a significantly more resilient, plumped, and youthful-looking complexion.
+
+**Image:** Upload a product image
+
+**Featured Product:** ☐ Leave unchecked
+
+---
+
+### ✨ Product 3: Hyaluronic Acid Intensifier Multi-Glycan
+
+**Product Name:** Hyaluronic Acid Intensifier Multi-Glycan
+
+**Category:** Serums
+
+**Price:** 115.00
+
+**Stock Quantity:** 50
+
+**Description:**
+The Hyaluronic Acid Intensifier (H.A.) is a multi-beneficial corrective serum proven to amplify the skin's hyaluronic acid levels. This unique formulation contains a high concentration of pure hyaluronic acid, proxylane™, and botanical extracts of licorice root and purple rice to support skin's hyaluronic acid levels and deliver surface hydration. Unlike standard HA serums that only hydrate the surface, this "multi-glycan" formula helps improve the visible appearance of firmness, smoothness, and facial plumpness by stimulating the skin's internal moisture reservoirs. It effectively targets concerns such as "crow's feet," nasolabial folds, and marionette lines for a smoother, tighter surface. This serum is suitable for all skin types and can be used as part of a home skincare regimen after dermal fillers.
+
+**Image:** Upload a product image
+
+**Featured Product:** ✓ Check this box
+
+---
+
+### ✨ Product 4: A.G.E. Advanced Eye for Dark Circles 15ml
+
+**Product Name:** A.G.E. Advanced Eye for Dark Circles 15ml
+
+**Category:** Eye Care
+
+**Price:** 116.00
+
+**Stock Quantity:** 50
+
+**Description:**
+Specifically formulated for the delicate skin around the eyes, A.G.E. Advanced Eye is a multi-dimensional treatment designed to fight the appearance of dark circles, puffiness, and crow's feet. Utilizing the same "anti-glycation" technology as the face serum, this cream targets the glycation process that leads to sagging and thinning of the under-eye skin. It is enriched with optical diffusers to immediately diffuse light and improve the radiance of tired-looking eyes. Key ingredients work to strengthen the skin's support structure, reducing the appearance of deep-seated wrinkles and fine lines. The rich, hydrating texture helps to soothe the dry, sensitive eye area while active botanicals work to diminish the blue and brown undertones of dark circles.
+
+**Image:** Upload a product image
+
+**Featured Product:** ☐ Leave unchecked
+
+---
+
+### ✨ Product 5: P-TIOX 30ml
+
+**Product Name:** P-TIOX 30ml
+
+**Category:** Serums
+
+**Price:** 140.00
+
+**Stock Quantity:** 50
+
+**Description:**
+P-TIOX is a state-of-the-art peptide-powered serum designed to reduce the appearance of expression lines and improve overall skin texture. Often referred to as a topical alternative to injectable neurotoxins, this serum utilizes a concentrated complex of advanced peptides to modulate muscle contractions that lead to dynamic wrinkles, such as forehead lines, frown lines, and "bunny lines" on the nose. The formula is further enhanced with PHA (gluconolactone) to gently exfoliate the skin's surface, promoting a smoother and more glass-like finish. P-TIOX is ideal for those who want to prolong the effects of professional cosmetic procedures or for those seeking a non-invasive way to soften the face's more active expression areas.
+
+**Image:** Upload a product image
+
+**Featured Product:** ☐ Leave unchecked
+
+---
+
+### ✨ Product 6: Best Sellers Discovery Set
+
+**Product Name:** Best Sellers Discovery Set
+
+**Category:** Treatments
+
+**Price:** 400.00
+
+**Stock Quantity:** 50
+
+**Description:**
+The Best Sellers Discovery Set is a curated collection of the brand's most iconic and effective formulas, providing a complete, high-performance skincare routine in one package. This set is designed to introduce users to a comprehensive regimen that cleanses, prevents, corrects, and moisturizes. Typically including the flagship C E Ferulic antioxidant serum, a high-potency corrective treatment like the H.A. Intensifier or A.G.E. Interrupter, and a premium moisturizer or eye treatment, this set addresses all major skin concerns from environmental damage to aging and dehydration. It offers a significant value compared to purchasing the items individually. This discovery set is perfect for skincare enthusiasts looking to upgrade their entire routine or as a luxury gift for the holidays.
+
+**Image:** Upload a product image
+
+**Featured Product:** ✓ Check this box
+
+---
+
+### ✨ Product 7: Advanced RGN-6 50ml
+
+**Product Name:** Advanced RGN-6 50ml
+
+**Category:** Moisturizers
+
+**Price:** 195.00
+
+**Stock Quantity:** 50
+
+**Description:**
+Advanced RGN-6 is an intensive, regenerative night cream designed to support the skin's natural repair cycle during sleep. Formulated with a proprietary complex of six regenerative peptides and growth factors, this moisturizer works deep within the skin's layers to stimulate collagen production and cellular turnover. It is specifically engineered to address advanced signs of aging, including deep wrinkles, significant loss of density, and uneven skin tone. The rich, emollient base reinforces the skin's moisture barrier, preventing transepidermal water loss and leaving the skin feeling incredibly soft and supple by morning. Advanced RGN-6 also contains soothing botanical agents to calm inflammation and redness, making it suitable for post-procedure skin or extremely dry, mature skin types.
+
+**Image:** Upload a product image
+
+**Featured Product:** ☐ Leave unchecked
+
+---
+
+## 📸 Step 6: Upload Product Images
+
+For each product, you'll need to upload an image. You have two options:
+
+### Option A: Use Placeholder Images (Quick Start)
+The system will automatically use placeholder images if you don't upload one initially.
+
+### Option B: Upload Real Product Images
+1. Find product images online (Google Images, official SkinCeuticals website, etc.)
+2. Save images to your computer
+3. When adding products in admin panel, click "Choose File" under "Product Image"
+4. Select the image from your computer
+5. The image will be uploaded automatically when you save the product
+
+**Recommended Image Specifications:**
+- Format: JPG or PNG
+- Size: 800x800 pixels (or similar square ratio)
+- File size: Under 2MB
+- Background: White or transparent
+
+---
+
+## ✅ Step 7: Verify Products Are Visible
+
+1. **On Admin Panel:** Go to `http://localhost:3000/admin.html`
+   - You should see all 7 products listed in the "All Products" section
+   - Each product should show image, name, price, and stock
+
+2. **On Products Page:** Go to `http://localhost:3000/products.html`
+   - All products should be visible to everyone (logged in or not)
+   - Products should display in a grid layout
+   - Each product should have an "Add to cart" button (if in stock)
+
+3. **Test Product Detail Page:**
+   - Click "View Details" on any product
+   - Should redirect to `http://localhost:3000/product-detail.html?id=PRODUCT_ID`
+   - Should show full product information with proper styling
+   - Should match website color scheme (#3a6f91, #64c4e2)
+
+---
+
+## 🎨 Step 8: Customize (Optional)
+
+### Update Logo
+Replace the placeholder logo images:
+- Header logo: `/about us/download.png`
+- Or update the `<img>` src in HTML files
+
+### Update Colors
+The website uses these primary colors:
+- Primary Blue: `#3a6f91`
+- Accent Blue: `#64c4e2`
+- Dark Background: `#111` and `#0b0b0b`
+- White Background: `#ffffff`
+
+These colors are already applied throughout the site for consistency!
+
+---
+
+## 🐛 Troubleshooting
+
+### Problem: Products not showing on products.html
+
+**Solution 1:** Check if products exist in database
+- Go to admin panel: `http://localhost:3000/admin.html`
+- If no products are shown, add them using the form above
+
+**Solution 2:** Check browser console
+- Press F12 in browser
+- Go to "Console" tab
+- Look for any red error messages
+- Common issue: MongoDB not connected
+
+**Solution 3:** Restart server
+```bash
+# Stop server (Ctrl+C)
+# Start again
+npm start
+```
+
+### Problem: "Please login first" when accessing admin panel
+
+**Solution:**
+1. Make sure you've created an account
+2. Make sure you set `isAdmin: true` in MongoDB (see Step 4)
+3. Clear browser cache and cookies
+4. Login again with admin credentials
+
+### Problem: Cannot add products - "Authentication failed"
+
+**Solution:**
+1. Logout and login again
+2. Check that your account has `isAdmin: true` in database
+3. Check browser console for specific error message
+
+### Problem: Images not displaying
+
+**Solution:**
+- Images uploaded in admin panel are saved to `/uploads/` directory
+- Default fallback image is `/public/skincare-product-display.png`
+- Make sure uploaded images are under 5MB
+- Accepted formats: JPG, PNG, WEBP
+
+### Problem: Product detail page shows "Product Not Found"
+
+**Solution:**
+1. Check the URL has a valid product ID: `?id=XXXXXXXXX`
+2. Verify product exists in admin panel
+3. Check browser console for API errors
+4. Verify MongoDB connection is active
+
+---
+
+## 🔐 Security Notes
+
+### Important Security Reminders:
+
+1. **Change Default Admin Password**
+   - After first login, change the password to something secure
+   - Don't use simple passwords like "admin123"
+
+2. **Environment Variables**
+   - Never commit `.env` file to git
+   - Keep MongoDB credentials private
+   - Change JWT_SECRET in production
+
+3. **HTTPS in Production**
+   - Use HTTPS when deploying to production
+   - Never send passwords over HTTP
+
+---
+
+## 📱 Testing Checklist
+
+Use this checklist to ensure everything works:
+
+- [ ] Server starts without errors
+- [ ] MongoDB connects successfully
+- [ ] Can register new user account
+- [ ] Admin account has `isAdmin: true` in database
+- [ ] Can access admin panel at `/admin.html`
+- [ ] Can add new products with all fields
+- [ ] Can upload product images
+- [ ] All 7 products are added successfully
+- [ ] Products visible on `/products.html` (without login)
+- [ ] Can filter products by category
+- [ ] Can click "View Details" on any product
+- [ ] Product detail page shows correct information
+- [ ] Product detail page styling matches website (blue colors)
+- [ ] Can add products to cart (requires login)
+- [ ] Can update product from admin panel
+- [ ] Can delete product from admin panel
+
+---
+
+## 🎉 Success!
+
+If you've completed all steps above, your SkinCeuticels e-commerce website is now fully functional!
+
+### What You've Accomplished:
+✅ Server running successfully
+✅ Database connected
+✅ Admin account created
+✅ 7 products added with complete descriptions
+✅ Products visible on website
+✅ Product detail pages working
+✅ Add to cart functionality active
+✅ Professional styling matching brand colors
+
+### Next Steps:
+1. Test the shopping experience from a user's perspective
+2. Add more products as needed
+3. Customize the design further if desired
+4. Deploy to production when ready
+
+---
+
+## 📞 Need Help?
+
+If you encounter any issues not covered in this guide:
+
+1. Check the browser console (F12) for JavaScript errors
+2. Check server terminal for backend errors
+3. Verify MongoDB connection is active
+4. Make sure all dependencies are installed (`npm install`)
+5. Try restarting the server
+
+---
+
+## 🚀 Quick Start Commands
+
+```bash
+# Start server
+npm start
+
+# Access website
+http://localhost:3000
+
+# Access admin panel
+http://localhost:3000/admin.html
+
+# View products page
+http://localhost:3000/products.html
+
+# Check if server is healthy
+http://localhost:3000/api/health
+```
+
+---
+
+**Last Updated:** December 27, 2025
+**Version:** 1.0.0
+**Platform:** SkinCeuticels E-Commerce
