@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hyaluronic Acid Intensifier Multi-Glycan - SkinCeuticels</title>
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffffff;
+      color: #222;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background-color: #3a6f91;
+      color: #ffffff;
+      text-align: center;
+      font-size: 18px;
+      padding: 20px 0;
+    }
+
+    /* Header */
+    .header {
+      background-color: #111;
+      padding: 16px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo img {
+      height: 40px;
+      display: block;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .header-right a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      transition: color 0.3s ease;
+    }
+
+    .header-right a:hover {
+      color: #3a6f91;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      fill: white;
+      cursor: pointer;
+      transition: fill 0.3s;
+    }
+
+    .icon:hover {
+      fill: #3a6f91;
+    }
+
+    /* Navigation */
+    .nav {
+      background-color: #0b0b0b;
+      padding: 12px 60px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #3a6f91;
+    }
+
+    .nav-links a::after {
+      content: "";
+      display: block;
+      height: 2px;
+      background: #3a6f91;
+      width: 0;
+      transition: width 0.3s;
+      margin-top: 4px;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .search-container {
+      margin-left: auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      display: none;
+      position: absolute;
+      right: 25px;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 6px 10px;
+      border-radius: 3px;
+      font-size: 14px;
+      width: 200px;
+    }
+
+    .search-input.active {
+      display: block;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(to right, #d3d3d3, #1c1c1c);
+      color: #fff;
+      text-align: center;
+      padding: 80px 20px;
+      margin-bottom: 40px;
+    }
+    
+    .hero h1 {
+      font-size: 52px;
+      margin-bottom: 15px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #000;
+    }
+    
+    .hero p {
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.5;
+      color: #000;
+    }
+
+    /* Product Detail Container */
+    .product-detail-wrapper {
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      padding: 0 40px;
+    }
+
+    .product-detail-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-image-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .product-main-image {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .product-main-image:hover {
+      transform: scale(1.05);
+    }
+
+    .product-thumbnails {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .thumbnail {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid #ddd;
+      transition: all 0.3s ease;
+      object-fit: cover;
+    }
+
+    .thumbnail:hover,
+    .thumbnail.active {
+      border-color: #3a6f91;
+      transform: scale(1.1);
+    }
+
+    .product-info-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .breadcrumb {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .breadcrumb a {
+      color: #3a6f91;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: #64c4e2;
+    }
+
+    .product-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .product-category {
+      display: inline-block;
+      background: #64c4e2;
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .product-price {
+      font-size: 36px;
+      font-weight: bold;
+      color: #3a6f91;
+      margin-bottom: 20px;
+    }
+
+    .product-stock {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 25px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      display: inline-block;
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .product-description {
+      margin-bottom: 30px;
+    }
+
+    .product-description h3 {
+      font-size: 20px;
+      color: #222;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #3a6f91;
+      padding-bottom: 10px;
+    }
+
+    .product-description p {
+      line-height: 1.8;
+      color: #555;
+      font-size: 15px;
+    }
+
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .quantity-selector label {
+      font-weight: 600;
+      font-size: 16px;
+      color: #222;
+    }
+
+    .quantity-input {
+      width: 100px;
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      text-align: center;
+      transition: border-color 0.3s ease;
+    }
+
+    .quantity-input:focus {
+      outline: none;
+      border-color: #3a6f91;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 15px 30px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: #3a6f91;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #2c5a75;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(58, 111, 145, 0.3);
+    }
+
+    .btn-secondary {
+      background: #64c4e2;
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      background: #46a8c5;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(100, 196, 226, 0.3);
+    }
+
+    .back-to-products {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #3a6f91;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+      margin-bottom: 30px;
+    }
+
+    .back-to-products:hover {
+      color: #64c4e2;
+    }
+
+    /* Tabs Section */
+    .tabs-section {
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      padding: 0 40px;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #ddd;
+    }
+
+    .tab {
+      background: transparent;
+      border: none;
+      padding: 15px 30px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #666;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .tab.active {
+      color: #3a6f91;
+    }
+
+    .tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #3a6f91;
+    }
+
+    .tab:hover {
+      color: #64c4e2;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 30px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      line-height: 1.8;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tab-content h3 {
+      color: #222;
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+
+    .tab-content ul {
+      list-style-position: inside;
+      color: #555;
+      margin-left: 20px;
+    }
+
+    .tab-content li {
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #111;
+      color: #f1f1f1;
+      padding: 60px 20px 20px;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      max-width: 1300px;
+      margin: auto;
+      align-items: start;
+    }
+
+    .footer-logo {
+      width: 200px;
+      margin-bottom: 15px;
+    }
+
+    .footer-text {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .social-icon {
+      background: #1a1a1a;
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .social-icon:hover {
+      background: #00bcd4;
+      transform: translateY(-5px);
+    }
+
+    .footer-links h4, .footer-info h4 {
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .footer-links a {
+      display: block;
+      color: #aaa;
+      margin-bottom: 10px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .footer-info p {
+      margin-bottom: 10px;
+      color: #aaa;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #333;
+      margin-top: 40px;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .footer-terms a {
+      color: #aaa;
+      margin: 0 8px;
+      text-decoration: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .product-detail-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .product-title {
+        font-size: 26px;
+      }
+
+      .product-price {
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        padding: 16px 20px;
+      }
+
+      .nav {
+        padding: 12px 20px;
+      }
+
+      .product-detail-wrapper,
+      .tabs-section {
+        padding: 0 20px;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-socials {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    USE CODE: <b style="color: #fff;">SC501</b> For Your First Order And Get 10% Discount
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="/placeholder.svg?height=40&width=150" alt="SkinCeuticels Logo">
+    </div>
+    <div class="header-right">
+      <a href="#" data-login-btn>LOGIN</a>
+      <a href="#" data-register-btn>REGISTER</a>
+      <a href="cart.html">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 14l.84-2h8.95c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0 0 0 21.42 3H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 14.37 5.48 16 7 16h12v-2H7.42c-.14 0-.25-.11-.26-.25z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav">
+    <div class="nav-links">
+      <a href="index.html"><b>HOME</b></a>
+      <a href="products.html"><b>PRODUCTS</b></a>
+      <a href="aboutus.html"><b>ABOUT US</b></a>
+      <a href="blogs.html"><b>BLOG</b></a>
+      <a href="contactus.html"><b>CONTACT</b></a>
+    </div>
+    <div class="search-container">
+      <svg class="icon search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M21 20l-5.8-5.8a7.5 7.5 0 1 0-1.4 1.4L20 21zM5 10.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0z"/>
+      </svg>
+      <input type="text" class="search-input" placeholder="Search...">
+    </div>
+  </div>
+
+  <script>
+    document.querySelector('.search-icon').addEventListener('click', () => {
+      document.querySelector('.search-input').classList.toggle('active');
+    });
+  </script>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Product Details</h1>
+      <p>Discover the science behind advanced skincare solutions.</p>
+    </div>
+  </section>
+
+  <!-- Product Detail Section -->
+  <div class="product-detail-wrapper">
+    <a href="products.html" class="back-to-products">
+      <i class="fas fa-arrow-left"></i> Back to Products
+    </a>
+
+    <div class="product-detail-container">
+      <div class="product-image-section">
+        <img src="https://images.unsplash.com/photo-1570554886111-e80fcca6a029?w=600&h=600&fit=crop" 
+             alt="Hyaluronic Acid" 
+             class="product-main-image" 
+             id="mainImage">
+        <div class="product-thumbnails">
+          <img src="https://images.unsplash.com/photo-1570554886111-e80fcca6a029?w=100&h=100&fit=crop" 
+               class="thumbnail active" 
+               onclick="changeImage(this.src.replace('w=100&h=100', 'w=600&h=600'))">
+          <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=100&h=100&fit=crop" 
+               class="thumbnail" 
+               onclick="changeImage(this.src.replace('w=100&h=100', 'w=600&h=600'))">
+          <img src="https://images.unsplash.com/photo-1570554886111-e80fcca6a029?w=100&h=100&fit=crop" 
+               class="thumbnail" 
+               onclick="changeImage(this.src.replace('w=100&h=100', 'w=600&h=600'))">
+          <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=100&h=100&fit=crop" 
+               class="thumbnail" 
+               onclick="changeImage(this.src.replace('w=100&h=100', 'w=600&h=600'))">
+          <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=100&h=100&fit=crop" 
+               class="thumbnail" 
+               onclick="changeImage(this.src.replace('w=100&h=100', 'w=600&h=600'))">
+        </div>
+      </div>
+
+      <div class="product-info-section">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a> / <a href="products.html">Products</a> / Hyaluronic Acid
+        </div>
+
+        <h1 class="product-title">Hyaluronic Acid Intensifier Multi-Glycan</h1>
+        <span class="product-category">HYDRATION SERUMS</span>
+        <div class="product-price">$115.00</div>
+        <div class="product-stock">✓ In Stock</div>
+
+        <div class="product-description">
+          <h3>About This Product</h3>
+          <p>
+            A powerful hyaluronic acid serum that amplifies skin's natural hyaluronic acid levels by 30%. This unique formula combines a high concentration of pure hyaluronic acid with proxylane™ and licorice root extract to support skin's hyaluronic acid levels, providing intense hydration and a visible smoothing effect.
+          </p>
+        </div>
+
+        <div class="quantity-selector">
+          <label for="quantity">Quantity:</label>
+          <input type="number" id="quantity" class="quantity-input" value="1" min="1" max="10">
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-primary" onclick="addToCart()">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+          </button>
+          <button class="btn btn-secondary" onclick="buyNow()">
+            <i class="fas fa-bolt"></i> Buy Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs Section -->
+  <div class="tabs-section">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('description')">Description</button>
+      <button class="tab" onclick="switchTab('ingredients')">Key Ingredients</button>
+      <button class="tab" onclick="switchTab('usage')">How to Use</button>
+    </div>
+
+    <div id="description-tab" class="tab-content active">
+      <h3>Product Description</h3>
+      <p>
+        Hyaluronic Acid Intensifier is formulated with 1.3% hyaluronic acid, 10% proxylane™, and 2% licorice root extract. This multi-functional formula not only provides intense hydration but also helps support skin's natural production of hyaluronic acid over time.
+      </p>
+      <p>
+        Clinical results show a visible improvement in the appearance of crow's feet, nasolabial folds, and marionette lines. Skin appears more hydrated, plumper, and smoother with continued use.
+      </p>
+    </div>
+
+    <div id="ingredients-tab" class="tab-content">
+      <h3>Key Ingredients</h3>
+      <ul>
+        <li><b>1.3% Hyaluronic Acid:</b> A powerful moisture-binding ingredient that holds up to 1000 times its weight in water for intense hydration.</li>
+        <li><b>10% Proxylane™:</b> Helps support skin's own natural production of hyaluronic acid and glycosaminoglycans.</li>
+        <li><b>2% Licorice Root Extract:</b> A botanical ingredient that helps soothe skin while supporting hyaluronic acid synthesis.</li>
+      </ul>
+    </div>
+
+    <div id="usage-tab" class="tab-content">
+      <h3>How to Use</h3>
+      <ul>
+        <li>Apply 4-6 drops to the palm of your hand.</li>
+        <li>Dab onto forehead, cheeks, chin, and neck.</li>
+        <li>Smooth evenly over face and neck using gentle, upward strokes.</li>
+        <li>Use twice daily after cleansing and toning.</li>
+        <li>Follow with a moisturizer and broad-spectrum sunscreen during the day.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <img src="/placeholder.svg?height=60&width=200" alt="SkinCeuticals Logo" class="footer-logo">
+        <p class="footer-text">Ensure Your Products are SkinCeuticels Quality</p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/SkinCeuticalsGlobal/" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://x.com/SkinCeuticals" target="_blank" class="social-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 512 512" width="18" height="18">
+              <path d="M389.2 48h70.6l-154 176 181.4 240h-142.2l-111.3-146.2L160.1 464H89.5l164-187.2L78.1 48h145.1l100.2 132.6L389.2 48z"/>
+            </svg>
+          </a>
+          <a href="https://www.pinterest.com/skinceuticals/" target="_blank" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+          <a href="https://www.instagram.com/skinceuticals/" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/user/skinceuticals" target="_blank" class="social-icon"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Company</h4>
+        <a href="index.html">Home</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Our Policy</h4>
+        <a href="shippingpolicy.html">Shipping Policy</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refundpolicy.html">Refund and return policy</a>
+        <a href="terms.html">Terms of use</a>
+      </div>
+
+      <div class="footer-info">
+        <h4>Business Information</h4>
+        <p><i class="fas fa-envelope"></i> contact@skinceuticels.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright 2025 SkinCeuticels. All Rights Reserved.</p>
+      <div class="footer-terms">
+        <a href="terms.html">Terms of use</a> | <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function changeImage(src) {
+      document.getElementById('mainImage').src = src;
+      
+      // Update active thumbnail
+      const thumbnails = document.querySelectorAll('.thumbnail');
+      thumbnails.forEach(thumb => thumb.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function switchTab(tabName) {
+      // Hide all tabs
+      const tabs = document.querySelectorAll('.tab');
+      const tabContents = document.querySelectorAll('.tab-content');
+      
+      tabs.forEach(tab => tab.classList.remove('active'));
+      tabContents.forEach(content => content.classList.remove('active'));
+      
+      // Show selected tab
+      event.target.classList.add('active');
+      document.getElementById(tabName + '-tab').classList.add('active');
+    }
+
+    function addToCart() {
+      const quantity = document.getElementById('quantity').value;
+      const product = {
+        id: 3,
+        name: 'Hyaluronic Acid Intensifier Multi-Glycan',
+        price: 115.00,
+        quantity: parseInt(quantity),
+        image: 'https://images.unsplash.com/photo-1570554886111-e80fcca6a029?w=200&h=200&fit=crop'
+      };
+
+      // Get existing cart or create new one
+      let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      
+      // Check if product already exists in cart
+      const existingIndex = cart.findIndex(item => item.id === product.id);
+      
+      if (existingIndex > -1) {
+        cart[existingIndex].quantity += product.quantity;
+      } else {
+        cart.push(product);
+      }
+      
+      // Save to localStorage
+      localStorage.setItem('cart', JSON.stringify(cart));
+      
+      alert('Product added to cart successfully!');
+    }
+
+    function buyNow() {
+      addToCart();
+      window.location.href = 'cart.html';
+    }
+  </script>
+</body>
+</html>
